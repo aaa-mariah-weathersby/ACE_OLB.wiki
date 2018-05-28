@@ -1,0 +1,26 @@
+
+DRIVERS PAGE - 
+	routes/drivers/index.js
+		routes/drivers/Driver.js
+			components/DriverContainer/DriverContainer.render
+				components/DriverContainer/Sections/DriverListWrapper.render
+					components/components/DriversList/DriversList.render  === HTML
+
+						_renderDrivers 		=== HTML for each Driver
+						_renderAddDriver 	=== HTML for +Add Another Driver Button
+	[onClick of Edit for Driver]
+						_handleEdit 
+							-> DriverListWrapper.onDriverEdit()
+								-> DriverContainer.setState() causes DriverContainer to reload
+									-> DriverContainer.render calls DriverFormWrapper.render
+										
+										-> DriverContainer.getQuestions()
+											ContactActions.LoadPOSTDriverQuestions()
+												-> DriverQuestionPostProcedure -> /api/driver/ratingDriverQuestions
+														-> onSuccess : appConstants.LOAD_CLIENT_POST_QUESTIONS
+															-> ContactStore.handleActions -> BaseStore.emitChange (causes all registered views to receive changes).  This configuration is in DriverContainer.componentDidMount() by configuring the store change listener... this._getContactStore().addChangeListener(this.initializeState);
+
+															https://www.youtube.com/watch?v=RbgU-zvbX1o
+
+										-> DriverInfo.render === HTML	
+`	
